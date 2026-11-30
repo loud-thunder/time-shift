@@ -305,6 +305,7 @@ impl GeneratorKind {
         }
     }
 
+    #[allow(dead_code)]
     pub fn type_id(&self) -> u32 {
         match self {
             GeneratorKind::PolkaHalftone(_) => 0,

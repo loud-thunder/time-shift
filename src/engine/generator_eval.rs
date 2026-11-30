@@ -124,7 +124,7 @@ fn make_motif_commands(
 
 // 4-cubic circle
 fn circle_cubic(cx: f32, cy: f32, r: f32) -> Vec<PathCommand> {
-    let k = 0.55228475 * r;
+    let k = 0.552_284_8 * r;
     vec![
         PathCommand::MoveTo([cx, cy - r]),
         PathCommand::CubicTo([cx + k, cy - r], [cx + r, cy - k], [cx + r, cy]),
@@ -433,7 +433,7 @@ fn quarter_circle_arc(cx: f32, cy: f32, r: f32, start_angle: f32) -> Vec<PathCom
     let a2 = start_angle + PI * 0.5;
     let p1 = [cx + a1.cos() * r, cy + a1.sin() * r];
     let p2 = [cx + a2.cos() * r, cy + a2.sin() * r];
-    let k = 0.55228475 * r;
+    let k = 0.552_284_8 * r;
 
     let c1 = [p1[0] - a1.sin() * k, p1[1] + a1.cos() * k];
     let c2 = [p2[0] - a2.sin() * k, p2[1] + a2.cos() * k];

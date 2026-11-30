@@ -157,6 +157,7 @@ impl Default for Project {
 }
 
 impl Project {
+    #[allow(dead_code)]
     pub fn selected_layer(&self) -> Option<&PatternLayer> {
         self.layers.get(self.selected_layer_idx)
     }

@@ -7,18 +7,10 @@ use crate::model::animation::{
 use crate::model::project::Project;
 use egui::{DragValue, Slider, Ui};
 
+#[derive(Default)]
 pub struct AnimationPanelState {
     pub show_svg_preview: bool,
     pub status_message: Option<(String, f32)>, // message and timestamp
-}
-
-impl Default for AnimationPanelState {
-    fn default() -> Self {
-        Self {
-            show_svg_preview: false,
-            status_message: None,
-        }
-    }
 }
 
 pub fn render_animation_panel(

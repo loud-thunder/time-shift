@@ -1,6 +1,7 @@
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub enum PathCommand {
     MoveTo([f32; 2]),
+    #[allow(dead_code)]
     LineTo([f32; 2]),
     CubicTo([f32; 2], [f32; 2], [f32; 2]),
     Close,
@@ -39,7 +40,7 @@ impl PathCommand {
         }
     }
 
-    pub fn to_svg_string(&self) -> String {
+    pub fn to_svg_string(self) -> String {
         match self {
             PathCommand::MoveTo([x, y]) => format!("M{:.2} {:.2}", x, y),
             PathCommand::LineTo([x, y]) => format!("L{:.2} {:.2}", x, y),

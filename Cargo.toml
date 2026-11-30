@@ -2,6 +2,12 @@
 name = "time-shift"
 version = "1.0.1"
 edition = "2021"
+description = "Procedural animation studio for generating seamless, CSS-animated vector SVGs and patterns"
+license = "MIT"
+repository = "https://github.com/loud-thunder/time-shift"
+readme = "README.md"
+keywords = ["animation", "svg", "css", "egui", "generative"]
+categories = ["graphics", "gui", "multimedia::images", "visualization"]
 
 [dependencies]
 eframe = "0.31"

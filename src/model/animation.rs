@@ -4,6 +4,7 @@ pub enum EasingFunction {
     EaseInOut,
     EaseIn,
     EaseOut,
+    #[allow(dead_code)]
     CubicBezier(i32, i32, i32, i32), // quantized fixed point or we can store f32 / custom
 }
 

@@ -20,14 +20,13 @@ pub fn render_layer_panel(ui: &mut Ui, project: &mut Project) {
             project.selected_layer_idx = project.layers.len() - 1;
         }
 
-        if !project.layers.is_empty() {
-            if ui.button("🗑 Delete").clicked() {
-                if project.layers.len() > 1 {
-                    project.layers.remove(project.selected_layer_idx);
-                    if project.selected_layer_idx >= project.layers.len() {
-                        project.selected_layer_idx = project.layers.len() - 1;
-                    }
-                }
+        if !project.layers.is_empty()
+            && ui.button("🗑 Delete").clicked()
+            && project.layers.len() > 1
+        {
+            project.layers.remove(project.selected_layer_idx);
+            if project.selected_layer_idx >= project.layers.len() {
+                project.selected_layer_idx = project.layers.len() - 1;
             }
         }
     });
