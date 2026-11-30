@@ -87,23 +87,51 @@ Jumpstart your designs with built-in, meticulously tuned animations accessible f
 
 ## Quickstart
 
-### Prerequisites
+### Installation on macOS
 
-Ensure you have the Rust toolchain installed (Rust 1.75+ recommended):
+#### Quick Install (One-Liner)
+
+Download the pre-compiled Apple Silicon (arm64) binary directly from GitHub Releases into `~/.local/bin` and mark it executable:
 
 ```bash
-curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
+mkdir -p ~/.local/bin && \
+curl -fsSL https://github.com/loud-thunder/time-shift/releases/download/v1.0.1/time-shift -o ~/.local/bin/time-shift && \
+chmod +x ~/.local/bin/time-shift
 ```
 
-### Build & Run
+#### PATH Setup
 
-Clone the repository and launch the native desktop application in release mode:
+Ensure `~/.local/bin` is in your `$PATH`. If not already configured, add it to your shell configuration file (e.g. `~/.zshrc` or `~/.bashrc`):
 
 ```bash
+export PATH="$HOME/.local/bin:$PATH"
+```
+
+Reload your shell session (`source ~/.zshrc`) and run `time-shift` directly from your terminal.
+
+#### macOS Gatekeeper Note
+
+If macOS blocks execution of an unnotarized standalone binary, clear the quarantine extended attribute:
+
+```bash
+xattr -d com.apple.quarantine ~/.local/bin/time-shift
+```
+
+#### Building from Source
+
+Alternatively, you can compile Time-Shift directly from source:
+
+```bash
+# Ensure Rust toolchain is installed (Rust 1.75+ recommended):
+# curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
+
 git clone https://github.com/loud-thunder/time-shift.git
 cd time-shift
 
-# Run with release optimizations for 60+ FPS immediate-mode canvas
+# Build optimized release binary
+cargo build --release
+
+# Or build and launch immediately
 cargo run --release
 ```
 
